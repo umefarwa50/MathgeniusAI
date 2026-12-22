@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI_MathGenius — Understand Every Step</title>
+<meta name="description" content="AI_MathGenius is a student-friendly mathematics learning workspace with step-by-step solutions.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<nav class="navbar nav-glass">
+ <div class="container nav-inner">
+  <a class="navbar-brand" href="#"><span class="brand-symbol"><span>∴</span></span><span>AI_MathGenius<small>MATHEMATICS, REIMAGINED</small></span></a>
+  <div class="nav-right"><span class="system-state"><i></i> SYSTEM READY</span><button class="btn-connect" data-bs-toggle="modal" data-bs-target="#keyModal"><span>✳</span> Connect AI</button></div>
+ </div>
+</nav>
+<main class="container main-wrap">
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow"><span class="eyebrow-pip"></span> YOUR PERSONAL MATHEMATICS LEARNING SPACE <span class="eyebrow-index">VOL. 01 — 2026</span></div>
+   <h1>Understand maths.<br><em>One step at a time.</em></h1>
+   <p class="hero-desc">AI_MathGenius helps students explore mathematical problems, practise core concepts, and understand the reasoning behind each result. Enter a question, use the maths keyboard, or upload a clear question image when AI mode is connected.</p>
+   <div class="hero-proof"><div class="proof-icon">∑</div><div><b>From arithmetic to advanced calculus</b><span>One workspace. Endless ways to think.</span></div></div>
+  </div>
+  <div class="hero-art" aria-label="Decorative mathematical visualization">
+   <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+   <div class="orbit-core"><span class="core-symbol">∫</span><span class="core-caption">THINK / SOLVE</span></div>
+   <span class="float-math fm-one">f(x) = x²</span><span class="float-math fm-two">π ≈ 3.14159</span><span class="float-math fm-three">∇ · F</span>
+   <span class="art-cross cross-one">✳</span><span class="art-cross cross-two">＋</span>
+   <div class="art-index">N° 001 <span>MATHEMATICAL ENGINE</span></div>
+  </div>
+ </section>
+ <section class="solver-panel">
+  <div class="panel-heading"><div><div class="section-kicker">01 <span>— YOUR INPUT</span></div><h2>Put your problem in motion.</h2></div><div class="mode-pill"><span></span> LEARN + SOLVE MODE</div></div>
+  <div class="input-frame">
+   <div class="input-topline"><span>AI_MathGenius WORKSPACE</span><span>⌘ + ENTER TO SOLVE</span></div>
+   <textarea id="problemInput" rows="3" placeholder="Type your complete maths question here...&#10;e.g. Solve 2x² + 5x − 3 = 0"></textarea>
+   <div class="math-toolbar" aria-label="Math symbols and functions">
+    <div class="toolbar-label">MATH KEYS</div>
+    <div class="math-keys">
+     <button type="button" class="math-key" data-insert="x">x</button>
+     <button type="button" class="math-key" data-insert="y">y</button>
+     <button type="button" class="math-key" data-insert="+">+</button>
+     <button type="button" class="math-key" data-insert="−">−</button>
+     <button type="button" class="math-key" data-insert="×">×</button>
+     <button type="button" class="math-key" data-insert="÷">÷</button>
+     <button type="button" class="math-key" data-insert="=">=</button>
+     <button type="button" class="math-key" data-insert="²">x²</button>
+     <button type="button" class="math-key" data-insert="³">x³</button>
+     <button type="button" class="math-key" data-insert="^()">xⁿ</button>
+     <button type="button" class="math-key" data-insert="√()">√</button>
+     <button type="button" class="math-key" data-insert="π">π</button>
+     <button type="button" class="math-key" data-insert="( () )">( )</button>
+     <button type="button" class="math-key" data-insert=" / ">(a/b)</button>
+     <button type="button" class="math-key" data-insert="sin()">sin</button>
+     <button type="button" class="math-key" data-insert="cos()">cos</button>
+     <button type="button" class="math-key" data-insert="tan()">tan</button>
+     <button type="button" class="math-key" data-insert="log()">log</button>
+     <button type="button" class="math-key" data-insert="!">!</button>
+     <button type="button" class="math-key utility-key" id="backspaceKey">⌫</button>
+     <button type="button" class="math-key utility-key" id="clearInputKey">AC</button>
+    </div>
+   </div>
+   <div class="image-input-row">
+    <input type="file" id="questionImage" accept="image/*" hidden>
+    <button type="button" id="uploadImageBtn" class="upload-image-btn">▧ &nbsp; Upload question image</button>
+    <span class="image-hint">JPG, PNG or WEBP · Max 8 MB</span>
+    <div id="imagePreviewWrap" class="image-preview-wrap d-none">
+     <img id="imagePreview" alt="Uploaded maths question preview">
+     <button type="button" id="removeImageBtn" class="remove-image-btn" aria-label="Remove image">×</button>
+     <span id="imageFileName"></span>
+    </div>
+   </div>
+   <div class="input-actions"><span class="input-note"><span>✦</span> Ask anything mathematical. Clear questions help produce better explanations.</span><button id="solveBtn" class="solve-btn"><span class="btn-spark">✳</span> Solve my question <span class="btn-arrow">↗</span></button></div>
+  </div>
+  <div class="prompt-row"><span class="prompt-label">EXPLORE A STARTER</span><button class="example-chip" data-problem="Solve 2x^2 + 5x - 3 = 0"><b>01</b> Quadratics <span>↗</span></button><button class="example-chip" data-problem="Differentiate x^3 + 2x^2 - 7x"><b>02</b> Derivatives <span>↗</span></button><button class="example-chip" data-problem="Integrate 3x^2 + 4x - 5"><b>03</b> Integrals <span>↗</span></button><button class="example-chip" data-problem="What is the determinant of [[2, 3], [1, 4]]?"><b>04</b> Matrices <span>↗</span></button></div>
+ </section>
+ <section id="resultSection" class="result-section d-none">
+  <div class="result-heading"><div><div class="section-kicker">02 <span>— THE BREAKTHROUGH</span></div><h2>Your answer, fully explained.</h2></div><button id="copyBtn" class="copy-btn">▣ &nbsp; Copy solution</button></div>
+  <div id="resultContent" class="result-card"></div>
+ </section>
+
+ <section class="learning-section" id="features">
+  <div class="section-kicker">03 — WHAT YOU CAN DO</div>
+  <h2>A complete workspace for <em>maths practice.</em></h2>
+  <p class="section-intro">AI_MathGenius brings the essential tools for exploring a problem into one student-friendly page. Choose the way you want to ask, then review the result instead of copying an unexplained number.</p>
+  <div class="detail-grid">
+   <article class="detail-card"><span>01 / INPUT</span><div class="detail-icon">✎</div><h3>Ask in your own words</h3><p>Describe what you are trying to solve, type an equation, or enter a calculation. Include the values, variables, units and any conditions given in your assignment.</p></article>
+   <article class="detail-card"><span>02 / MATH TOOLS</span><div class="detail-icon">∑</div><h3>Use the maths keyboard</h3><p>Insert variables, operators, powers, roots, pi, brackets, fractions, trigonometric functions, logarithms and factorials. Backspace and clear controls make editing easier.</p></article>
+   <article class="detail-card"><span>03 / IMAGE INPUT</span><div class="detail-icon">▧</div><h3>Upload a question photo</h3><p>Choose a JPG, PNG, WEBP or GIF image up to 8 MB. Preview it, remove it if needed, and ask AI mode to read the question before solving. Clear, well-lit images work best.</p></article>
+   <article class="detail-card"><span>04 / EXPLANATION</span><div class="detail-icon">↳</div><h3>Understand every step</h3><p>Review the final answer and a numbered explanation. AI mode is prompted to explain the method, state assumptions, define symbols where useful and verify results when possible.</p></article>
+   <article class="detail-card"><span>05 / QUICK PRACTICE</span><div class="detail-icon">◷</div><h3>Start with examples</h3><p>Load a sample quadratic, derivative, integral or matrix determinant with one click. Use these examples to learn the input format and explore the built-in solver.</p></article>
+   <article class="detail-card"><span>06 / SHARE YOUR WORK</span><div class="detail-icon">▣</div><h3>Copy your solution</h3><p>Copy the displayed result and explanation for your own study notes. Always review the steps and follow your teacher's rules for submitted work.</p></article>
+  </div>
+ </section>
+ <section class="how-section" id="how-it-works">
+  <div class="how-copy"><div class="section-kicker">04 — HOW IT WORKS</div><h2>From question<br>to <em>understanding.</em></h2><p>Getting help is simple. The quality of the explanation depends on the clarity of your question and which solving mode is active.</p></div>
+  <ol class="how-list">
+   <li><b>Enter the problem</b><p>Type a question, build an expression with the maths keys, or upload an image when AI is connected.</p></li>
+   <li><b>Choose the solving mode</b><p>Without an API key, supported symbolic and arithmetic tasks use the built-in Nerdamer engine. With a Gemini API key, AI mode can handle broader word problems and image reading.</p></li>
+   <li><b>Read the working</b><p>Study the final result, numbered steps and any notes. If the question was read from a photo, check the transcription carefully.</p></li>
+   <li><b>Check and practise</b><p>Copy the explanation for personal revision, verify important answers independently, and try a similar question yourself.</p></li>
+  </ol>
+ </section>
+ <section class="subjects-section" id="subjects">
+  <div class="section-kicker">05 — EXPLORE TOPICS</div><h2>Maths has many paths.</h2>
+  <div class="subject-tags" aria-label="Click a maths topic to read its definition"><button type="button" class="topic-button" data-topic="0">Arithmetic<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="1">Algebra<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="2">Linear & quadratic equations<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="3">Calculus<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="4">Differentiation<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="5">Integration<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="6">Matrices<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="7">Trigonometry<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="8">Functions<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="9">Word problems with AI<span aria-hidden="true">↗</span></button><button type="button" class="topic-button" data-topic="10">Image-based questions with AI<span aria-hidden="true">↗</span></button></div>
+  <p class="topic-note">Topic availability depends on the active solver. The built-in engine supports a focused set of common operations; Gemini AI mode offers broader assistance but can still make mistakes.</p>
+ </section>
+ <section class="faq-section" id="faq">
+  <div class="section-kicker">06 — GOOD TO KNOW</div><h2>Frequently asked questions</h2>
+  <div class="faq-grid">
+   <article><h3>Does it work without an API key?</h3><p>Yes. Basic arithmetic, supported equations in x, differentiation, integration, simplification and 2×2 determinants can use the built-in solver. Broader word problems and image reading require Gemini AI mode.</p></article>
+   <article><h3>Can it read a photo of my homework?</h3><p>Yes, when Gemini AI is connected. Upload a supported image and the AI will attempt to transcribe and solve it. Blurry handwriting, cropped content or complex diagrams may be misread.</p></article>
+   <article><h3>Will every answer be correct?</h3><p>No automated solver is perfect. Treat explanations as study support, check calculations, and ask your teacher when a result conflicts with your course method.</p></article>
+   <article><h3>Is my API key secure?</h3><p>This is a browser-only demo. The key is stored in session storage and browser requests can expose it to anyone using that session. Do not publish a personal key or use this setup for a public production service.</p></article>
+  </div>
+ </section>
+\n <section class="manifesto">
+  <div class="manifesto-head"><div class="section-kicker">BUILT FOR THE CURIOUS</div><h2>More than a calculator.<br><em>A learning companion.</em></h2></div>
+  <div class="manifesto-features">
+   <article><span class="feature-number">01 /</span><div class="feature-symbol">∑</div><h3>Think across fields.</h3><p>Work through arithmetic, algebra, equations, calculus, matrices, functions and other topics supported by the selected solving mode.</p></article>
+   <article><span class="feature-number">02 /</span><div class="feature-symbol">↳</div><h3>Follow the reasoning.</h3><p>See the method behind a result. AI mode can explain formulas, transformations, assumptions and checks in a numbered sequence.</p></article>
+   <article><span class="feature-number">03 /</span><div class="feature-symbol">✳</div><h3>Stay curious.</h3><p>Use starter questions, type your own problem, and practise by changing values or asking follow-up questions.</p></article>
+  </div>
+ </section>
+ <footer class="site-footer">
+  <div class="footer-main">
+   <div class="footer-brand"><a class="footer-logo" href="#"><span class="footer-mark">∴</span> AI_MathGenius</a><p>Helping students move beyond memorising answers and towards understanding the mathematics behind them.</p></div>
+   <div class="footer-column"><h4>EXPLORE</h4><a href="#problemInput">Solve a problem</a><a href="#resultSection">Solution workspace</a><a href="#subjects">Math topics</a></div>
+   <div class="footer-column"><h4>LEARN</h4><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#faq">FAQs</a></div>
+   <div class="footer-column"><h4>REMEMBER</h4><span>Ask clearly</span><span>Follow the steps</span><span>Verify your answer</span></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 AI_MathGenius · A student learning project</span><span>LEARN THE METHOD. UNDERSTAND THE RESULT.</span><small>AI-generated answers may be incorrect. Verify important work.</small></div>
+ </footer>
+</main>
+<div class="modal fade" id="keyModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content key-modal">
+ <div class="modal-header border-0"><div><div class="section-kicker">EXTEND THE ENGINE</div><h5 class="modal-title">Connect AI_MathGenius AI</h5></div><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><p>Connect a Gemini API key to enable broader AI explanations, word-problem help and uploaded-question image reading. The key is kept in this browser tab for this prototype; do not use a personal production key on a public computer.</p><label for="apiKey" class="form-label">GEMINI API KEY</label><input id="apiKey" type="password" class="form-control" placeholder="Paste your API key"><small>Demo security: this browser-only version stores your key in session storage. Never use a private production key on a shared or public computer.</small></div>
+ <div class="modal-footer border-0"><button id="saveKey" class="solve-btn">Save connection ↗</button></div>
+</div></div></div>
+<div class="modal fade" id="topicModal" tabindex="-1" aria-labelledby="topicModalTitle" aria-hidden="true">
+ <div class="modal-dialog modal-dialog-centered"><div class="modal-content topic-modal">
+  <div class="modal-header border-0"><div><div class="section-kicker">MATHS TOPIC GUIDE</div><h5 class="modal-title" id="topicModalTitle">Topic definition</h5></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body"><p id="topicModalDefinition" class="topic-definition"></p><div class="topic-example-label">SIMPLE EXAMPLE</div><div id="topicModalExample" class="topic-example"></div><p id="topicModalNote" class="topic-modal-note"></p></div>
+  <div class="modal-footer border-0"><button type="button" class="topic-close-btn" data-bs-dismiss="modal">Got it</button></div>
+ </div></div>
+</div>
+<div id="toast" class="toast-note"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+<script src="script.js"></script>
+</body></html>
